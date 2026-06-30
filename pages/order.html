@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Order — Refurbished Tech Hub</title>
+  <meta name="description" content="Order detail and escrow status." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <div class="container py-8" id="root"></div>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('');
+    const u = RTH.auth.require(); if (u) {
+      const id = RTH.qs('id');
+      const o = RTH.orders.all().find(x => x.id === id);
+      const root = document.getElementById('root');
+      if (!o) { root.innerHTML = '<div class="empty">Order not found</div>'; }
+      else {
+        const stages = RTH.ESCROW_FLOW.map(s => s.key);
+        const cur = stages.indexOf(o.escrowStatus);
+        const days = Math.max(0, Math.ceil((o.testingEndsAt - Date.now()) / 86400000));
+        root.innerHTML = `
+    <a href="buyer-dashboard.html" class="muted text-sm">← Back to dashboard</a>
+    <div class="flex justify-between items-center mt-2" style="flex-wrap:wrap;gap:1rem">
+      <div><div class="eyebrow">Order</div><h1 class="text-3xl">${o.id}</h1><p class="muted text-sm">Placed ${new Date(o.createdAt).toLocaleString()}</p></div>
+      <div><span class="pill pill-info">Escrow: ${o.escrowStatus}</span></div>
+    </div>
+    <div class="gradient-border mt-6"><div class="steps">${RTH.ESCROW_FLOW.map((s, i) => `<div class="step ${i <= cur ? 'done' : ''}"><div class="num">${i + 1}</div><div class="lbl">${s.label}</div><div class="desc">${s.desc}</div></div>`).join('')}</div></div>
+    <div class="two-col mt-6">
+      <div class="gradient-border"><h3>Items</h3>${o.items.map(i => `<div class="cart-line" style="grid-template-columns:60px 1fr auto"><img src="${i.image}" style="width:60px;height:60px;border-radius:.4rem;object-fit:cover"/><div><div class="font-semibold">${i.title}</div><div class="muted text-xs">Seller: ${i.sellerName} · qty ${i.qty}</div></div><div>৳${(i.price * i.qty).toLocaleString()}</div></div>`).join('')}<div class="flex justify-between mt-4"><strong>Total</strong><strong>৳${o.total.toLocaleString()}</strong></div></div>
+      <div class="gradient-border"><h3>Actions</h3>
+        <p class="muted text-sm mt-2">Testing window: ${o.escrowStatus === 'released' ? 'closed' : days + ' days remaining'}</p>
+        <div class="flex gap-2 mt-4" style="flex-wrap:wrap">
+          ${o.escrowStatus !== 'released' ? `<button class="btn btn-primary btn-sm" onclick="RTH.orders.update('${o.id}',{escrowStatus:'released'});RTH.toast('Funds released to seller');setTimeout(()=>location.reload(),600)">Confirm & release</button>` : ''}
+          ${o.escrowStatus !== 'released' ? `<a class="btn btn-outline btn-sm" href="buyer-disputes.html?order=${o.id}">Open dispute</a>` : ''}
+        </div>
+        <div class="divider"></div>
+        <h4 class="text-sm muted">Shipping to</h4>
+        <p class="text-sm mt-2">${o.shipping.name}<br/>${o.shipping.phone}<br/>${o.shipping.address}, ${o.shipping.city} ${o.shipping.zip || ''}</p>
+      </div>
+    </div>`;
+      }
+    }
+  </script>
+</body>
+
+</html>

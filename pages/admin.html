@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin overview — Refurbished Tech Hub</title>
+  <meta name="description" content="Marketplace admin panel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <div class="container">
+      <div class="dash">
+        <aside>
+          <h3>ADMIN</h3><a href="admin.html" class="active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Overview</a><a href="admin-users.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Users</a><a href="admin-listings.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Listings</a><a href="admin-escrow.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Escrow</a><a href="admin-disputes.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Disputes</a>
+        </aside>
+        <div>
+          <div class="eyebrow">Admin</div>
+          <h1 class="text-3xl mt-2">Marketplace overview</h1>
+          <div class="four-col mt-6">
+            <div class="tile gradient-border">
+              <div class="lbl">Total users</div>
+              <div class="val">1284</div>
+            </div>
+            <div class="tile gradient-border">
+              <div class="lbl">Active listings</div>
+              <div class="val">426</div>
+            </div>
+            <div class="tile gradient-border">
+              <div class="lbl">Escrow held</div>
+              <div class="val">৳34,80,000</div>
+            </div>
+            <div class="tile gradient-border">
+              <div class="lbl">Open disputes</div>
+              <div class="val">7</div>
+            </div>
+          </div>
+          <div class="two-col mt-8">
+            <div class="gradient-border">
+              <h3>Pending listings</h3>
+              <div class="flex justify-between py-3" style="border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="font-semibold text-sm">iPhone 13</div>
+                  <div class="muted text-xs">Seller A · Grade A</div>
+                </div>
+                <div class="flex gap-2"><button class="btn btn-sm btn-primary">Approve</button><button
+                    class="btn btn-sm btn-ghost" style="color:var(--destructive)">Reject</button></div>
+              </div>
+              <div class="flex justify-between py-3" style="border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="font-semibold text-sm">ThinkPad X1</div>
+                  <div class="muted text-xs">Seller B · Grade B</div>
+                </div>
+                <div class="flex gap-2"><button class="btn btn-sm btn-primary">Approve</button><button
+                    class="btn btn-sm btn-ghost" style="color:var(--destructive)">Reject</button></div>
+              </div>
+              <div class="flex justify-between py-3" style="border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="font-semibold text-sm">Galaxy Buds</div>
+                  <div class="muted text-xs">Seller C · Grade A</div>
+                </div>
+                <div class="flex gap-2"><button class="btn btn-sm btn-primary">Approve</button><button
+                    class="btn btn-sm btn-ghost" style="color:var(--destructive)">Reject</button></div>
+              </div>
+            </div>
+            <div class="gradient-border">
+              <h3>Recent escrow events</h3>
+              <div class="flex justify-between py-3" style="border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="text-sm">ORD-128 released</div>
+                  <div class="muted text-xs">2h ago</div>
+                </div>
+                <div>৳89,500</div>
+              </div>
+              <div class="flex justify-between py-3" style="border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="text-sm">ORD-127 disputed</div>
+                  <div class="muted text-xs">5h ago</div>
+                </div>
+                <div>৳185,000</div>
+              </div>
+              <div class="flex justify-between py-3" style="border-bottom:1px solid var(--border)">
+                <div>
+                  <div class="text-sm">ORD-126 delivered</div>
+                  <div class="muted text-xs">1d ago</div>
+                </div>
+                <div>৳22,000</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome(''); RTH.auth.require('admin');</script>
+</body>
+
+</html>

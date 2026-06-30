@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Disputes — Refurbished Tech Hub</title>
+  <meta name="description" content="Open or track disputes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <div class="container">
+      <div class="dash">
+        <aside>
+          <h3>BUYER</h3><a href="buyer-dashboard.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Overview</a><a href="buyer-orders.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Orders</a><a href="wishlist.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Wishlist</a><a href="buyer-disputes.html" class="active"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Disputes</a><a href="buyer-profile.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Profile</a>
+        </aside>
+        <div>
+          <h1 class="text-3xl">Disputes</h1>
+          <div class="gradient-border mt-6">
+            <h3>Open new dispute</h3>
+            <form id="f" class="mt-4">
+              <div class="field"><label>Order ID</label><input class="input" name="orderId" required /></div>
+              <div class="field"><label>Reason</label><select class="select" name="reason">
+                  <option>Item not as graded</option>
+                  <option>Item not delivered</option>
+                  <option>Defective hardware</option>
+                  <option>Other</option>
+                </select></div>
+              <div class="field"><label>Details</label><textarea class="textarea" name="details" required></textarea>
+              </div>
+              <button class="btn btn-primary">Submit dispute</button>
+            </form>
+          </div>
+          <h2 class="text-xl mt-8">Your disputes</h2>
+          <div class="gradient-border mt-4" style="padding:0;overflow:hidden">
+            <table class="table" id="t">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Order</th>
+                  <th>Reason</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('');
+    const u = RTH.auth.require(); if (u) {
+      const order = RTH.qs('order'); if (order) document.querySelector('[name=orderId]').value = order;
+      function render() {
+        const list = RTH.disputes.all().filter(d => d.userId === u.id);
+        document.querySelector('#t tbody').innerHTML = list.length ? list.map(d => `<tr><td><code>${d.id}</code></td><td><code>${d.orderId}</code></td><td>${d.reason}</td><td><span class="pill pill-warning">${d.status}</span></td></tr>`).join('') : '<tr><td colspan="4" class="empty">No disputes</td></tr>';
+      }
+      render();
+      document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); const fd = Object.fromEntries(new FormData(e.target)); RTH.disputes.create({ ...fd, userId: u.id }); RTH.toast('Dispute submitted'); e.target.reset(); render(); });
+    }
+  </script>
+</body>
+
+</html>

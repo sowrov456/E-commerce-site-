@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Escrow — Refurbished Tech Hub</title>
+  <meta name="description" content="Escrow control panel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <div class="container">
+      <div class="dash">
+        <aside>
+          <h3>ADMIN</h3><a href="admin.html" class=""><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Overview</a><a href="admin-users.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Users</a><a href="admin-listings.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Listings</a><a href="admin-escrow.html" class="active"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Escrow</a><a href="admin-disputes.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Disputes</a>
+        </aside>
+        <div>
+          <h1 class="text-3xl">Escrow control</h1>
+          <div class="four-col mt-6">
+            <div class="tile gradient-border">
+              <div class="lbl">Held</div>
+              <div class="val">৳34,80,000</div>
+            </div>
+            <div class="tile gradient-border">
+              <div class="lbl">Released (30d)</div>
+              <div class="val">৳1,24,50,000</div>
+            </div>
+            <div class="tile gradient-border">
+              <div class="lbl">In testing</div>
+              <div class="val">42</div>
+            </div>
+            <div class="tile gradient-border">
+              <div class="lbl">Disputed</div>
+              <div class="val">7</div>
+            </div>
+          </div>
+          <div class="gradient-border mt-6" style="padding:0;overflow:hidden">
+            <table class="table" id="t">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Buyer</th>
+                  <th>Amount</th>
+                  <th>Stage</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome(''); RTH.auth.require('admin');
+    const orders = RTH.orders.all();
+    document.querySelector('#t tbody').innerHTML = orders.length ? orders.map(o => `<tr><td><code>${o.id}</code></td><td>${o.shipping.name}</td><td>৳${o.total.toLocaleString()}</td><td><span class="pill pill-info">${o.escrowStatus}</span></td><td><button class="btn btn-sm btn-outline" onclick="RTH.orders.update('${o.id}',{escrowStatus:'released'});location.reload()">Force release</button> <button class="btn btn-sm btn-ghost" style="color:var(--destructive)" onclick="RTH.orders.update('${o.id}',{escrowStatus:'refunded'});location.reload()">Refund</button></td></tr>`).join('') : '<tr><td colspan="5" class="empty">No live orders</td></tr>';
+  </script>
+</body>
+
+</html>

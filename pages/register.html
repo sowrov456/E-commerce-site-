@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Create account — Refurbished Tech Hub</title>
+  <meta name="description" content="Join RTH." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+
+    <div class="auth-wrap">
+      <div class="auth-card gradient-border">
+        <h1>Create your account</h1>
+        <p class="muted text-sm">Start buying or selling refurbished tech with escrow protection.</p>
+        <form id="f" class="mt-6">
+          <div class="field"><label>Full name</label><input class="input" name="name" required /></div>
+          <div class="field"><label>Email</label><input class="input" name="email" type="email" required /></div>
+          <div class="field"><label>Password</label><input class="input" name="password" type="password" minlength="6"
+              required /></div>
+          <div class="field"><label>Account type</label><select class="select" name="role">
+              <option value="buyer">Buyer</option>
+              <option value="seller">Seller</option>
+            </select></div>
+          <button class="btn btn-primary w-full" style="justify-content:center">Create account</button>
+        </form>
+        <p class="muted text-xs mt-4 text-center">Have an account? <a href="login.html"
+            style="color:var(--primary)">Sign in</a></p>
+      </div>
+    </div>
+
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('');
+    document.getElementById('f').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = Object.fromEntries(new FormData(e.target));
+      try {
+        const u = RTH.auth.register(fd);
+        RTH.toast('Account created');
+        setTimeout(() => location.href = u.role === 'seller' ? 'seller-dashboard.html' : 'buyer-dashboard.html', 500);
+      } catch (err) { RTH.toast(err.message, 'error'); }
+    });
+  </script>
+</body>
+
+</html>

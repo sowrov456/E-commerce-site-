@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How it works — Refurbished Tech Hub</title>
+  <meta name="description" content="Learn how RTH protects every transaction." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <section class="container py-16">
+      <div class="text-center" style="max-width:760px;margin:0 auto">
+        <div class="eyebrow">Our mission</div>
+        <h1 class="text-5xl mt-2">Trust, engineered into every transaction.</h1>
+        <p class="muted mt-4 text-lg">We rebuilt the refurbished tech experience around three pillars: verified grading,
+          escrow-held payments, and a 7-day buyer testing window.</p>
+      </div>
+      <div class="three-col mt-12">
+        <div class="gradient-border">
+          <h3>Verified grading</h3>
+          <p class="muted mt-2 text-sm">Every device passes a 12-point inspection. Battery health, screen, body, and
+            hardware scored independently.</p>
+        </div>
+        <div class="gradient-border">
+          <h3>Escrow protection</h3>
+          <p class="muted mt-2 text-sm">Your payment stays locked until you confirm the device. Sellers are paid only
+            when buyers are happy.</p>
+        </div>
+        <div class="gradient-border">
+          <h3>7-day testing</h3>
+          <p class="muted mt-2 text-sm">Test, benchmark, daily-drive. If anything fails, full refund — no questions.</p>
+        </div>
+      </div>
+      <section class="mt-16 gradient-border">
+        <h2 class="text-2xl">The escrow lifecycle</h2>
+        <div class="steps mt-6" id="steps"></div>
+      </section>
+    </section>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('about'); document.getElementById('steps').innerHTML = RTH.ESCROW_FLOW.map((s, i) => `<div class="step done"><div class="num">${i + 1}</div><div class="lbl">${s.label}</div><div class="desc">${s.desc}</div></div>`).join('');</script>
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My orders — Refurbished Tech Hub</title>
+  <meta name="description" content="All your orders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <div class="container">
+      <div class="dash">
+        <aside>
+          <h3>BUYER</h3><a href="buyer-dashboard.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Overview</a><a href="buyer-orders.html" class="active"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Orders</a><a href="wishlist.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Wishlist</a><a href="buyer-disputes.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Disputes</a><a href="buyer-profile.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Profile</a>
+        </aside>
+        <div>
+          <h1 class="text-3xl">Orders</h1>
+          <div class="gradient-border mt-6" style="padding:0;overflow:hidden">
+            <table class="table" id="t">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Date</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Escrow</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('');
+    const u = RTH.auth.require(); if (u) {
+      const orders = RTH.orders.forUser(u.id);
+      document.querySelector('#t tbody').innerHTML = orders.length ? orders.map(o => `<tr><td><code>${o.id}</code></td><td>${new Date(o.createdAt).toLocaleDateString()}</td><td>${o.items.length}</td><td>৳${o.total.toLocaleString()}</td><td><span class="pill pill-info">${o.escrowStatus}</span></td><td><a class="btn btn-sm btn-outline" href="order.html?id=${o.id}">View</a></td></tr>`).join('') : '<tr><td colspan="6" class="empty">No orders yet</td></tr>';
+    }
+  </script>
+</body>
+
+</html>

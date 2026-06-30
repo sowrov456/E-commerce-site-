@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Refurbished Tech Hub</title>
+  <meta name="description" content="Get in touch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <section class="container py-16">
+      <div class="two-col">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h1 class="text-4xl mt-2">We're here to help.</h1>
+          <p class="muted mt-3">Have a question about an order, escrow, or selling? Reach our team.</p>
+          <div class="mt-6 text-sm">
+            <p><strong>Support Contacts:</strong></p>
+            <p class="mt-2">📧 minhazulislamsowrav@gmail.com | 📞 01793106885</p>
+            <p class="mt-2">📧 sidratulmuntaha1194@gmail.com | 📞 01323025223</p>
+            <p class="mt-4">📍 Rajshahi, Bangladesh</p>
+          </div>
+        </div>
+        <form class="gradient-border" onsubmit="event.preventDefault();RTH.toast('Message sent');event.target.reset()">
+          <div class="field"><label>Name</label><input class="input" required /></div>
+          <div class="field"><label>Email</label><input class="input" type="email" required /></div>
+          <div class="field"><label>Subject</label><input class="input" /></div>
+          <div class="field"><label>Message</label><textarea class="textarea" required></textarea></div>
+          <button class="btn btn-primary">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('contact');</script>
+</body>
+
+</html>

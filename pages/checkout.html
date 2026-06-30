@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout — Refurbished Tech Hub</title>
+  <meta name="description" content="Secure escrow checkout." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+
+    <section class="container py-10">
+      <h1 class="text-3xl">Secure checkout</h1>
+      <p class="muted mt-2">Your payment is held in escrow until you confirm the device matches its grading report.</p>
+      <div class="two-col mt-8" style="grid-template-columns:1.6fr 1fr">
+        <form class="gradient-border" id="form">
+          <h3>Shipping</h3>
+          <div class="field"><label>Full name</label><input class="input" name="name" required /></div>
+          <div class="field"><label>Phone</label><input class="input" name="phone" required /></div>
+          <div class="field"><label>Address</label><textarea class="textarea" name="address" required></textarea></div>
+          <div class="two-col">
+            <div class="field"><label>City</label><input class="input" name="city" required /></div>
+            <div class="field"><label>Postal code</label><input class="input" name="zip" /></div>
+          </div>
+          <div class="divider"></div>
+          <h3>Payment</h3>
+          <div class="field"><label>Method</label><select class="select" name="method">
+              <option>bKash</option>
+              <option>Nagad</option>
+              <option>Card (Visa/Master)</option>
+              <option>Bank transfer</option>
+            </select></div>
+          <div class="field"><label>Card number / Mobile number</label><input class="input" name="acct"
+              placeholder="01XXXXXXXXX or 4242 4242 4242 4242" required /></div>
+          <button class="btn btn-primary w-full btn-lg mt-4" style="justify-content:center">Pay & place into
+            escrow</button>
+        </form>
+        <div class="gradient-border" id="sum"></div>
+      </div>
+    </section>
+
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('shop');
+    function render() {
+      const items = RTH.cart.items();
+      const total = RTH.cart.total();
+      const ship = total > 50000 ? 0 : 500;
+      const fee = Math.round(total * 0.015);
+      document.getElementById('sum').innerHTML = `<h3>Order summary</h3><div class="divider"></div>${items.map(i => { const p = RTH.PRODUCTS.find(x => x.slug === i.slug); return p ? `<div class="flex justify-between text-sm mt-2"><span>${p.title} × ${i.qty}</span><span>৳${(p.price * i.qty).toLocaleString()}</span></div>` : ''; }).join('')}<div class="divider"></div><div class="flex justify-between mt-2"><span class="muted">Shipping</span><span>${ship ? '৳' + ship : 'Free'}</span></div><div class="flex justify-between mt-2"><span class="muted">Escrow fee</span><span>৳${fee.toLocaleString()}</span></div><div class="flex justify-between mt-2"><strong>Total</strong><strong class="gradient-text">৳${(total + ship + fee).toLocaleString()}</strong></div>`;
+    }
+    render();
+    document.getElementById('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const u = RTH.auth.user();
+      if (!u) { RTH.toast('Please sign in', 'error'); setTimeout(() => location.href = 'login.html', 600); return; }
+      const items = RTH.cart.items();
+      if (!items.length) { RTH.toast('Cart is empty', 'error'); return; }
+      const fd = Object.fromEntries(new FormData(e.target));
+      const total = RTH.cart.total();
+      const fee = Math.round(total * 0.015);
+      const ship = total > 50000 ? 0 : 500;
+      const order = { id: 'ORD-' + Date.now(), userId: u.id, items: items.map(i => { const p = RTH.PRODUCTS.find(x => x.slug === i.slug); return { slug: i.slug, qty: i.qty, title: p.title, price: p.price, image: p.image, sellerName: p.sellerName }; }), shipping: fd, total: total + ship + fee, escrowStatus: 'paid', createdAt: Date.now(), testingEndsAt: Date.now() + 7 * 86400000 };
+      RTH.orders.create(order);
+      RTH.cart.clear();
+      RTH.toast('Order placed — held in escrow');
+      setTimeout(() => location.href = 'order-success.html?id=' + order.id, 700);
+    });
+  </script>
+</body>
+
+</html>

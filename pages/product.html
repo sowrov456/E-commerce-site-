@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product — Refurbished Tech Hub</title>
+  <meta name="description" content="Verified refurbished device with escrow protection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main class="flex-1" style="flex:1">
+
+    <div class="container py-10" id="root"></div>
+
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('shop');
+    const slug = RTH.qs('slug');
+    const p = RTH.PRODUCTS.find(x => x.slug === slug);
+    const root = document.getElementById('root');
+    if (!p) { root.innerHTML = '<div class="empty"><h2>Product not found</h2><a class="btn btn-outline mt-4" href="products.html">Back to shop</a></div>'; }
+    else {
+      document.title = p.title + ' — Refurbished Tech Hub';
+      const g = RTH.calculateGrade(p);
+      root.innerHTML = `
+  <div class="detail">
+    <div class="gallery">
+      <div class="main"><img id="mainImg" src="${p.image}" alt="${p.title}"/></div>
+      <div class="thumbs">${p.images.map((i, idx) => `<button onclick="document.getElementById('mainImg').src='${i}'" class="${idx === 0 ? 'active' : ''}"><img src="${i}"/></button>`).join('')}</div>
+    </div>
+    <div>
+      <div class="flex gap-2" style="flex-wrap:wrap">
+        <span class="grade-badge grade-${p.grade}">Grade ${p.grade} · ${RTH.gradeDescriptions[p.grade]}</span>
+        ${p.verified ? '<span class="verified">' + RTH.icon('shield', 12) + ' Verified seller</span>' : ''}
+        <span class="tag">${p.brand}</span>
+      </div>
+      <h1 class="text-4xl mt-3">${p.title}</h1>
+      <p class="muted text-sm mt-1">${p.brand} · ${p.model}</p>
+      <div class="flex gap-2 items-center mt-3">
+        ${[1, 2, 3, 4, 5].map(n => `<span style="color:${n <= Math.floor(p.rating) ? 'var(--warning)' : 'var(--muted)'}">★</span>`).join('')}
+        <span class="muted text-sm">${p.rating} · ${p.reviewCount} reviews</span>
+      </div>
+      <div class="flex gap-3 items-end mt-6">
+        <div class="text-4xl gradient-text font-bold" style="font-family:var(--font-display)">৳${p.price.toLocaleString()}</div>
+        <div class="muted" style="text-decoration:line-through;padding-bottom:4px">৳${p.originalPrice.toLocaleString()}</div>
+        <div style="color:var(--success);font-weight:600;font-size:.875rem;padding-bottom:4px">Save ৳${(p.originalPrice - p.price).toLocaleString()}</div>
+      </div>
+      <p class="muted mt-6 text-sm" style="line-height:1.6">${p.description}</p>
+      <div class="flex gap-3 mt-8" style="flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="RTH.cart.add('${p.slug}')">${RTH.icon('cart')} Add to cart</button>
+        <a class="btn btn-outline" href="checkout.html?slug=${p.slug}">Buy now</a>
+        <button class="btn btn-ghost" onclick="RTH.wishlist.toggle('${p.slug}')">${RTH.icon('heart')} Wishlist</button>
+      </div>
+      <div class="four-col mt-8">
+        ${[['lock', 'Escrow protected'], ['refresh', '7-day testing'], ['truck', 'Tracked delivery'], ['check', 'Refund if mis-graded']].map(([i, t]) => `<div class="glass rounded-lg p-4 flex gap-2 items-center text-xs muted">${RTH.icon(i, 16)} ${t}</div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <section class="mt-16 two-col">
+    <div class="gradient-border">
+      <h2 class="text-xl">Grading report</h2>
+      <p class="muted text-xs">Trust score ${g.score}/100 · ${g.summary}</p>
+      <div class="mt-6">${[['Battery health', p.batteryHealth], ['Screen condition', p.screenCondition], ['Body condition', p.bodyCondition], ['Hardware test', p.hardwareScore]].filter(b => b[1] > 0).map(b => `<div class="mb-4"><div class="flex justify-between text-xs mb-2"><span class="muted">${b[0]}</span><span>${b[1]}%</span></div><div class="bar"><span style="width:${b[1]}%"></span></div></div>`).join('')}</div>
+    </div>
+    <div class="gradient-border">
+      <h2 class="text-xl">Device details</h2>
+      <dl class="mt-4" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+        <div><dt class="muted text-xs">Age</dt><dd>${p.ageMonths} months</dd></div>
+        <div><dt class="muted text-xs">Battery</dt><dd>${p.batteryHealth || 'N/A'}${p.batteryHealth ? '%' : ''}</dd></div>
+        <div style="grid-column:1/-1"><dt class="muted text-xs">Repair history</dt><dd>${p.repairHistory}</dd></div>
+        <div style="grid-column:1/-1"><dt class="muted text-xs">Seller</dt><dd>${p.sellerName}</dd></div>
+        <div style="grid-column:1/-1"><dt class="muted text-xs">Stock</dt><dd>${p.stock} unit(s) available</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="mt-12 gradient-border">
+    <h2 class="text-xl">Escrow protection timeline</h2>
+    <div class="steps mt-6">${RTH.ESCROW_FLOW.map((s, i) => `<div class="step"><div class="num">${i + 1}</div><div class="lbl">${s.label}</div><div class="desc">${s.desc}</div></div>`).join('')}</div>
+  </section>
+  `;
+    }
+  </script>
+</body>
+
+</html>

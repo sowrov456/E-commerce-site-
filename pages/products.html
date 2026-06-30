@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop refurbished tech — Refurbished Tech Hub</title>
+  <meta name="description" content="Browse verified refurbished smartphones, laptops, cameras and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main class="flex-1" style="flex:1">
+
+    <section class="container py-8">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Marketplace</div>
+          <h2>All products</h2>
+        </div>
+        <div class="flex gap-2">
+          <select class="select" id="sort" style="width:auto">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to high</option>
+            <option value="price-desc">Price: High to low</option>
+            <option value="grade">Grade</option>
+            <option value="rating">Top rated</option>
+          </select>
+        </div>
+      </div>
+      <div class="layout-with-side">
+        <aside class="filter-card gradient-border">
+          <h4>Categories</h4>
+          <div id="cat-filters"></div>
+          <div class="divider"></div>
+          <h4>Grade</h4>
+          <label class="checkbox-row"><input type="checkbox" value="A" checked class="gf" /> Grade A — Pristine</label>
+          <label class="checkbox-row"><input type="checkbox" value="B" checked class="gf" /> Grade B — Good</label>
+          <label class="checkbox-row"><input type="checkbox" value="C" checked class="gf" /> Grade C — Fair</label>
+          <div class="divider"></div>
+          <h4>Price (BDT)</h4>
+          <div class="flex gap-2"><input id="pmin" type="number" placeholder="Min" class="input" /><input id="pmax"
+              type="number" placeholder="Max" class="input" /></div>
+          <div class="divider"></div>
+          <h4>Only</h4>
+          <label class="checkbox-row"><input type="checkbox" id="onlyVerified" /> Verified sellers</label>
+        </aside>
+        <div>
+          <div id="results-meta" class="muted text-sm mb-4"></div>
+          <div class="product-grid" id="grid"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('shop');
+    const cats = RTH.CATEGORIES;
+    document.getElementById('cat-filters').innerHTML = cats.map(c => `<label class="checkbox-row"><input type="checkbox" value="${c.slug}" checked class="cf"/> ${c.name}</label>`).join('');
+    const grid = document.getElementById('grid');
+    const meta = document.getElementById('results-meta');
+    function render() {
+      const cf = [...document.querySelectorAll('.cf:checked')].map(x => x.value);
+      const gf = [...document.querySelectorAll('.gf:checked')].map(x => x.value);
+      const pmin = +document.getElementById('pmin').value || 0;
+      const pmax = +document.getElementById('pmax').value || Infinity;
+      const ov = document.getElementById('onlyVerified').checked;
+      const sort = document.getElementById('sort').value;
+      let list = RTH.PRODUCTS.filter(p => cf.includes(p.category) && gf.includes(p.grade) && p.price >= pmin && p.price <= pmax && (!ov || p.verified));
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sort === 'grade') list.sort((a, b) => a.grade.localeCompare(b.grade));
+      if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+      grid.innerHTML = list.length ? list.map(p => RTH.productCard(p)).join('') : '<div class="empty">No products match your filters.</div>';
+      meta.textContent = list.length + ' results';
+    }
+    document.addEventListener('change', render);
+    document.addEventListener('input', render);
+    render();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>List product — Refurbished Tech Hub</title>
+  <meta name="description" content="Add a new device to sell." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <div class="container">
+      <div class="dash">
+        <aside>
+          <h3>SELLER</h3><a href="seller-dashboard.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Overview</a><a href="seller-list-product.html" class="active"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> List product</a><a href="seller-products.html" class=""><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> My products</a><a href="seller-orders.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Orders</a><a href="seller-analytics.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Analytics</a>
+        </aside>
+        <div>
+          <h1 class="text-3xl">List a new product</h1>
+          <p class="muted mt-2">Fill in the device details. Our grading engine will calculate a recommended grade in
+            real time.</p>
+          <form id="f" class="gradient-border mt-6">
+            <div class="two-col">
+              <div class="field"><label>Title</label><input class="input" name="title" required
+                  placeholder="iPhone 14 Pro 256GB" /></div>
+              <div class="field"><label>Brand</label><input class="input" name="brand" required /></div>
+              <div class="field"><label>Model</label><input class="input" name="model" required /></div>
+              <div class="field"><label>Category</label><select class="select" name="category"></select></div>
+              <div class="field"><label>Price (BDT)</label><input class="input" type="number" name="price" required />
+              </div>
+              <div class="field"><label>Original price</label><input class="input" type="number" name="originalPrice" />
+              </div>
+            </div>
+            <div class="field"><label>Description</label><textarea class="textarea" name="description"></textarea></div>
+            <div class="field"><label>Image URL</label><input class="input" name="image" placeholder="https://..." />
+            </div>
+            <div class="divider"></div>
+            <h3>Condition (used for grading)</h3>
+            <div class="four-col">
+              <div class="field"><label>Battery health %</label><input class="input grade-input" type="number" id="bh"
+                  value="90" min="0" max="100" /></div>
+              <div class="field"><label>Screen condition %</label><input class="input grade-input" type="number" id="sc"
+                  value="95" min="0" max="100" /></div>
+              <div class="field"><label>Body condition %</label><input class="input grade-input" type="number" id="bc"
+                  value="90" min="0" max="100" /></div>
+              <div class="field"><label>Hardware score %</label><input class="input grade-input" type="number" id="hs"
+                  value="98" min="0" max="100" /></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><label>Age (months)</label><input class="input grade-input" type="number" id="am"
+                  value="12" /></div>
+              <div class="field"><label>Repair history</label><input class="input" name="repairHistory" value="None" />
+              </div>
+            </div>
+            <div class="gradient-border" style="background:rgba(111,216,255,.05);margin-top:1rem">
+              <div class="flex justify-between items-center">
+                <div>
+                  <div class="eyebrow">Auto-grade</div>
+                  <div class="text-2xl font-bold" id="grade-pill">—</div>
+                </div>
+                <div>
+                  <div class="muted text-xs">Trust score</div>
+                  <div class="text-2xl font-bold gradient-text" id="grade-score">—</div>
+                </div>
+              </div>
+              <div class="muted text-sm mt-2" id="grade-summary"></div>
+            </div>
+            <button class="btn btn-primary mt-6">Publish listing</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome('');
+    const u = RTH.auth.require(); if (u) {
+      document.querySelector('[name=category]').innerHTML = RTH.CATEGORIES.map(c => `<option value="${c.slug}">${c.name}</option>`).join('');
+      function recalc() {
+        const p = { batteryHealth: +bh.value, screenCondition: +sc.value, bodyCondition: +bc.value, hardwareScore: +hs.value, ageMonths: +am.value, hasMajorRepair: false };
+        const g = RTH.calculateGrade(p);
+        document.getElementById('grade-pill').innerHTML = `<span class="grade-badge grade-${g.grade}" style="font-size:1rem;padding:.4rem .8rem">Grade ${g.grade}</span>`;
+        document.getElementById('grade-score').textContent = g.score + '/100';
+        document.getElementById('grade-summary').textContent = g.summary;
+      }
+      document.querySelectorAll('.grade-input').forEach(i => i.addEventListener('input', recalc));
+      recalc();
+      document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); RTH.toast('Listing published (demo)'); setTimeout(() => location.href = 'seller-products.html', 600); });
+    }
+  </script>
+</body>
+
+</html>

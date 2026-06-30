@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Orders — Refurbished Tech Hub</title>
+  <meta name="description" content="Manage incoming orders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+  <div id="hdr"></div>
+  <main style="flex:1">
+    <div class="container">
+      <div class="dash">
+        <aside>
+          <h3>SELLER</h3><a href="seller-dashboard.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Overview</a><a href="seller-list-product.html" class=""><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> List product</a><a href="seller-products.html" class=""><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> My products</a><a href="seller-orders.html" class="active"><svg width="16" height="16"
+              viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Orders</a><a href="seller-analytics.html" class=""><svg width="16" height="16" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3" />
+            </svg> Analytics</a>
+        </aside>
+        <div>
+          <h1 class="text-3xl">Incoming orders</h1>
+          <div class="gradient-border mt-6" style="padding:0;overflow:hidden">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Buyer</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Escrow</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>ORD-001</code></td>
+                  <td>Rakib Hasan</td>
+                  <td>iPhone 14 Pro</td>
+                  <td>৳89,500</td>
+                  <td><span class="pill pill-info">testing</span></td>
+                  <td><button class="btn btn-sm btn-outline">Awaiting confirmation</button></td>
+                </tr>
+                <tr>
+                  <td><code>ORD-002</code></td>
+                  <td>Sara Ahmed</td>
+                  <td>AirPods Pro 2</td>
+                  <td>৳18,500</td>
+                  <td><span class="pill pill-info">shipped</span></td>
+                  <td><button class="btn btn-sm btn-outline">Mark delivered</button></td>
+                </tr>
+                <tr>
+                  <td><code>ORD-003</code></td>
+                  <td>Imran Khan</td>
+                  <td>MacBook Pro</td>
+                  <td>৳185,000</td>
+                  <td><span class="pill pill-info">paid</span></td>
+                  <td><button class="btn btn-sm btn-outline">Ship now</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="ftr"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/api.js"></script>
+  <script>RTH.mountChrome(''); RTH.auth.require();</script>
+</body>
+
+</html>
